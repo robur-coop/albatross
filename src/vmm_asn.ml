@@ -106,7 +106,8 @@ let decode_strict codec buf =
 
 let projections_of asn =
   let c = Asn.codec Asn.der asn in
-  (decode_strict c, Asn.encode c)
+  let c_ber = Asn.codec Asn.ber asn in
+  (decode_strict c_ber, Asn.encode c)
 
 let policy =
   let f (cpuids, unikernels, memory, block, bridges) =
