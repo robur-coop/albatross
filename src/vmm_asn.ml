@@ -91,6 +91,7 @@ let decode_wire_version buf =
   match Asn.decode c buf with
   | Ok (a, _) -> Ok a
   | Error (`Parse msg) -> Error (`Msg msg)
+  | Error (`Eof msg) -> Error (`Msg ("eof: " ^ msg))
 
 open Vmm_core
 open Vmm_commands
@@ -103,6 +104,7 @@ let decode_strict codec buf =
     let* () = guard (String.length rest = 0) (`Msg "trailing bytes") in
     Ok a
   | Error (`Parse msg) -> Error (`Msg msg)
+  | Error (`Eof msg) -> Error (`Msg ("eof: " ^ msg))
 
 let projections_of asn =
   let c = Asn.codec Asn.der asn in
