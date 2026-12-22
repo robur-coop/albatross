@@ -1,3 +1,8 @@
+# v2.8.3 (2026-12-22)
+
+- use BER for decoding, DER for encoding (#294 @hannesm)
+- update to asn1-combinators 0.4.0 (#294 @hannesm)
+
 # v2.8.2 (2026-09-21)
 
 - Allow colons in block device name (#289 @reynir)
